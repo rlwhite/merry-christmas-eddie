@@ -26,7 +26,33 @@
 
   <p><strong>Tap play for a little music &#9835;</strong></p>
   <div class="player">
-    <audio controls loop autoplay src="song.mp3"></audio>
+
+<div class="player">
+  <audio id="music" controls loop autoplay src="song.mp3">
+  </audio>
+
+  <button id="playMusic" hidden>
+    🎵 Play Christmas Music
+  </button>
+</div>
+
+<script>
+const music = document.getElementById("music");
+const playButton = document.getElementById("playMusic");
+
+music.play().catch(() => {
+  playButton.hidden = false;
+});
+
+playButton.addEventListener("click", async () => {
+  try {
+    await music.play();
+    playButton.hidden = true;
+  } catch (error) {
+    playButton.textContent = "Tap to try again";
+  }
+});
+</script>
   </div>
 </main>
 </body>
